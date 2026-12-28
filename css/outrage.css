@@ -1,0 +1,280 @@
+body.outrage-page {
+  isolation: isolate;
+  background: #050b13;
+  color: #eef4f9;
+}
+
+/* Outrage V1 Ocean Backdrop: Storm Sky + Darkened Detailed Maris Graphic + Pixel Water Surface + Rising Bubbles */
+.sea {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background: linear-gradient(180deg, #1b2430 0, #314252 460px, #12364a 520px, #0b2234 45%, #06111f 80%, #050a12 100%);
+}
+.sea-sky {
+  position: absolute;
+  left: 0; right: 0; top: 0; height: 490px;
+  background: url(../assets/outrage/maris/sky_storm.png) center top / cover no-repeat;
+  image-rendering: pixelated;
+  opacity: 0.85;
+}
+.sea-spire {
+  position: absolute;
+  left: 0; right: 0; top: 160px; height: 320px;
+  background: url(../assets/outrage/maris/coast_spire.png) center bottom / 1920px 320px repeat-x;
+  image-rendering: pixelated;
+  opacity: 0.78;
+  filter: brightness(0.72) contrast(1.04);
+}
+.sea-maris {
+  position: absolute;
+  left: 0; right: 0; top: 135px; height: 360px;
+  background: url(../assets/outrage/maris/maris_silhouette.png) center bottom / 1728px 360px repeat-x;
+  image-rendering: pixelated;
+  filter: brightness(0.58) contrast(1.06);
+  opacity: 0.95;
+}
+.sea-surface {
+  position: absolute;
+  left: 0; right: 0; top: 425px; height: 240px;
+  background: url(../assets/outrage/maris/water_surface_pixel480.png) center top / 960px 240px repeat-x;
+  image-rendering: pixelated;
+}
+.sea-foam-crest {
+  position: absolute;
+  left: 0; right: 0; top: 462px; height: 36px;
+  background: url(../assets/outrage/maris/foam_a.png) 0 0 / 256px 36px repeat-x;
+  image-rendering: pixelated;
+  opacity: 0.65;
+  animation: crestDrift 14s linear infinite;
+}
+@keyframes crestDrift { from { background-position-x: 0; } to { background-position-x: 256px; } }
+
+.sea-walls {
+  position: absolute;
+  left: 0; right: 0; top: 640px; height: 420px;
+  background: url(../assets/outrage/maris/sunken_walls.png) center top / 1680px 420px repeat-x;
+  image-rendering: pixelated;
+  opacity: 0.45;
+  -webkit-mask-image: linear-gradient(#000 50%, transparent);
+  mask-image: linear-gradient(#000 50%, transparent);
+}
+.sea i {
+  position: absolute;
+  display: block;
+  image-rendering: pixelated;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+}
+.sea .licht {
+  left: 0; right: 0; top: 510px; height: 900px; opacity: 0.5;
+  background: repeating-linear-gradient(104deg, transparent 0 90px, rgba(150,220,230,.09) 120px 150px, transparent 180px 290px);
+  -webkit-mask-image: linear-gradient(#000, transparent);
+  mask-image: linear-gradient(#000, transparent);
+}
+.sea .halle {
+  left: 0; right: 0; top: 38%; height: 648px;
+  background-image: url(../assets/outrage/meer/halle.png);
+  background-size: 960px 648px;
+  background-repeat: repeat-x;
+  opacity: 0.2;
+  -webkit-mask-image: linear-gradient(transparent, #000 20% 80%, transparent);
+  mask-image: linear-gradient(transparent, #000 20% 80%, transparent);
+}
+.sea .dampfer { width: 390px; height: 412px; right: max(-150px, calc(50% - 880px)); top: 20%; background-image: url(../assets/outrage/meer/dampfer.png); transform: rotate(11deg); opacity: 0.58; }
+.sea .torbogen { width: 460px; height: 364px; left: max(-240px, calc(50% - 940px)); top: 30%; background-image: url(../assets/outrage/meer/torbogen.png); opacity: 0.72; }
+.sea .kette { width: 18px; height: 640px; right: calc(50% - 600px); top: 41%; background-image: url(../assets/outrage/meer/kette.png); background-size: 18px 240px; background-repeat: repeat-y; opacity: 0.85; }
+.sea .glocke { width: 200px; height: 184px; right: calc(50% - 690px); top: calc(41% + 620px); background-image: url(../assets/outrage/meer/glocke.png); opacity: 0.82; }
+.sea .ritter { width: 156px; height: 304px; left: calc(50% - 700px); top: 61%; background-image: url(../assets/outrage/meer/ritter.png); opacity: 0.72; }
+.sea .wrack { width: 600px; height: 224px; left: max(-260px, calc(50% - 1000px)); top: 84%; background-image: url(../assets/outrage/meer/wrack.png); opacity: 0.75; }
+.sea .daecher { bottom: 0; left: 0; right: 0; height: 400px; background-image: url(../assets/outrage/meer/daecher.png); background-size: 1920px 400px; background-repeat: repeat-x; opacity: 0.55; }
+@media (max-width: 1180px) { .sea i:not(.daecher):not(.halle) { opacity: 0.25; } }
+
+/* Rising Pixel-Art Bubbles — travel full height up to the water surface */
+.bubbles { position: absolute; left: 0; right: 0; top: 470px; bottom: 0; overflow: hidden; pointer-events: none; }
+.bub {
+  position: absolute; top: 100%; image-rendering: pixelated; opacity: 0;
+  background-repeat: no-repeat; background-size: contain; animation: rise linear infinite;
+}
+.bub.s { width: 12px; height: 12px; background-image: url(../assets/outrage/maris/bub_a1.png); }
+.bub.m { width: 20px; height: 20px; background-image: url(../assets/outrage/maris/bub_b1.png); }
+.bub.l { width: 30px; height: 30px; background-image: url(../assets/outrage/maris/bub_c1.png); }
+@keyframes rise {
+  0%   { top: 102%; transform: translateX(0); opacity: 0; }
+  6%   { opacity: 0.88; }
+  50%  { transform: translateX(16px); opacity: 0.78; }
+  94%  { opacity: 0.72; }
+  100% { top: -24px; transform: translateX(-12px); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .sea-foam-crest, .bub { animation: none; } }
+
+/* Main Content */
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px 100px; }
+.game-hero {
+  min-height: 390px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; padding: 26px 0 64px;
+}
+.game-hero img { width: min(640px, 92%); height: auto; filter: drop-shadow(0 14px 32px rgba(0, 0, 0, 0.95)); }
+.game-hero p { font-size: 20px; font-weight: 600; color: #fff; text-shadow: 0 2px 12px #000; max-width: 54ch; margin: 12px auto 18px; }
+.game-hero .meta-row { justify-content: center; margin-bottom: 20px; }
+
+.subpage-hero {
+  min-height: 250px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; padding: 24px 0 54px;
+}
+.subpage-hero h1 {
+  margin: 0; font-size: clamp(38px, 5vw, 58px); text-transform: uppercase;
+  color: #fff; text-shadow: 0 3px 18px #000; letter-spacing: 0.04em;
+}
+.subpage-hero h1 em { font-style: normal; color: var(--orange); }
+.subpage-hero p { max-width: 56ch; margin: 10px auto 0; font-size: 18px; color: #f2f7fc; text-shadow: 0 2px 10px #000; }
+
+.card {
+  margin-top: 34px;
+  padding: 30px 32px;
+  background: rgba(6, 13, 22, 0.88);
+  border: 1px solid rgba(255, 157, 36, 0.30);
+  border-radius: 16px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 20px 54px rgba(0, 0, 0, 0.45);
+}
+.card h2 {
+  margin: 0 0 12px;
+  font-size: 30px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #fff;
+  border-bottom: 1px solid rgba(255, 157, 36, 0.22);
+  padding-bottom: 10px;
+}
+.card h2 em { font-style: normal; color: var(--orange); }
+.card h3 { margin: 22px 0 8px; font-size: 20px; color: var(--orange); text-transform: uppercase; letter-spacing: 0.04em; }
+.card p { color: #d5e0ec; margin: 0 0 14px; }
+
+/* YouTube Embed */
+.yt {
+  position: relative; display: block; aspect-ratio: 16 / 9;
+  background: #000; border: 2px solid var(--orange); border-radius: 10px; overflow: hidden;
+}
+.yt img, .yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border: 0; }
+.yt-play {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  width: 74px; height: 52px; border-radius: 12px; background: var(--orange);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.7);
+}
+.yt-play::after {
+  content: ""; position: absolute; left: 30px; top: 14px;
+  border-style: solid; border-width: 11px 0 11px 19px;
+  border-color: transparent transparent transparent #140a02;
+}
+
+/* Grids & Cards */
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 16px; }
+.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 14px; }
+.feat {
+  padding: 18px; border-radius: 12px;
+  background: rgba(10, 20, 34, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-top: 3px solid var(--orange);
+}
+.feat strong { display: block; color: var(--orange); margin-bottom: 6px; font-size: 16px; text-transform: uppercase; letter-spacing: 0.04em; }
+.feat span { font-size: 14.5px; color: #b7c8da; }
+
+.sub-card {
+  display: block; padding: 22px; border-radius: 14px; text-decoration: none; color: inherit;
+  background: rgba(10, 20, 36, 0.85); border: 1px solid rgba(255, 157, 36, 0.35);
+  transition: transform 0.16s, border-color 0.16s;
+}
+.sub-card:hover { transform: translateY(-3px); border-color: var(--orange); }
+.sub-card b { display: block; font-size: 19px; color: var(--orange); margin-bottom: 6px; font-family: Bahnschrift, "Segoe UI", sans-serif; text-transform: uppercase; }
+.sub-card span { font-size: 14.5px; color: #d0deec; }
+
+/* Zoomable Screenshots (uncropped by default; w169 class for 16:9 world shots) */
+.shot {
+  display: block; border-radius: 10px; overflow: hidden;
+  border: 1px solid rgba(255, 157, 36, 0.32); background: #000;
+}
+.shot img { width: 100%; height: auto; display: block; transition: transform 0.2s; }
+.shot.w169 img { aspect-ratio: 16 / 9; object-fit: cover; }
+.shot:hover img { transform: scale(1.02); }
+figcaption { font-size: 13.5px; color: #a8bdd2; padding: 6px 2px 0; }
+
+/* Tables */
+table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 15.5px; }
+th, td { text-align: left; vertical-align: top; padding: 10px 10px; border-bottom: 1px solid rgba(255, 255, 255, 0.12); }
+th { color: var(--orange); font-family: Bahnschrift, "Segoe UI", sans-serif; text-transform: uppercase; letter-spacing: 0.08em; font-size: 13px; }
+
+/* Comparison Slider (1996 vs Today) */
+.slider {
+  position: relative; aspect-ratio: 16 / 9; background: #000;
+  border: 2px solid var(--orange); border-radius: 12px; overflow: hidden; --pos: 50%;
+}
+.slider img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.slider .old { clip-path: inset(0 calc(100% - var(--pos)) 0 0); background: #000; }
+.slider .bar { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 3px; margin-left: -1px; background: var(--orange); pointer-events: none; }
+.slider .lbl { position: absolute; top: 10%; padding: 4px 12px; background: rgba(0, 0, 0, 0.8); border: 1px solid var(--orange); border-radius: 999px; font-size: 13px; font-weight: 700; pointer-events: none; }
+.slider input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
+
+/* Evolution Rows & Ammonite Chronicle (2.5x crisp pixel scaling, never cropped) */
+.evo-tile {
+  padding: 20px; background: rgba(5, 10, 18, 0.9);
+  border: 1px solid rgba(255, 157, 36, 0.34); border-radius: 12px; text-align: center;
+}
+.evo-tile h3 { margin: 0 0 8px; font-size: 17px; }
+.evo-row { display: flex; align-items: center; justify-content: center; gap: 18px; min-height: 96px; margin: 12px 0; flex-wrap: wrap; }
+.evo-step { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.evo-step img { width: auto; height: auto; max-width: none; image-rendering: pixelated; zoom: 2.4; }
+.evo-step img.no-zoom { zoom: 1; max-height: 98px; max-width: 190px; }
+.evo-step span { font-size: 12.5px; color: #a8bdd2; }
+.evo-arrow { color: var(--orange); font-weight: 800; font-size: 20px; }
+
+/* Per-weapon 3-tier rows */
+.weapon-list { display: flex; flex-direction: column; gap: 18px; margin-top: 18px; }
+.weapon-card {
+  padding: 18px 20px;
+  background: rgba(5, 10, 18, 0.88);
+  border: 1px solid rgba(255, 157, 36, 0.28);
+  border-radius: 12px;
+}
+.weapon-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+.weapon-head strong { font-family: Bahnschrift, "Segoe UI", sans-serif; font-size: 21px; color: var(--orange); letter-spacing: 0.06em; }
+.weapon-tiers-labels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 8px; text-align: center; font-size: 13px; color: #c8d8e8; }
+.weapon-tiers-labels b { color: var(--orange); }
+
+/* Damaged ship callout */
+.callout-stress {
+  border: 1.5px solid var(--orange);
+  background: linear-gradient(135deg, rgba(255, 140, 24, 0.14), rgba(6, 13, 22, 0.92));
+}
+
+.chronicle-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 16px; }
+.step-card {
+  background: rgba(5, 10, 18, 0.92); border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 10px; overflow: hidden;
+}
+.step-card img { width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: #04070c; display: block; }
+.step-card .cap { padding: 10px 12px; font-size: 13.5px; color: #cfe0ef; }
+.step-card .cap b { color: var(--orange); margin-right: 6px; }
+
+@media (max-width: 820px) {
+  .grid-3, .grid-2, .chronicle-grid { grid-template-columns: 1fr; }
+  .card { padding: 22px 18px; }
+}
+
+/* Making-of boxes */
+.card figure { margin: 0; }
+.shot.retro img { aspect-ratio: 16 / 10; height: auto; }
+.text-pic { align-items: center; gap: 26px; }
+.tricks { gap: 22px; }
+.trick {
+  padding: 14px 14px 18px; border-radius: 12px;
+  background: rgba(5, 10, 18, 0.9); border: 1px solid rgba(255, 157, 36, 0.28);
+}
+.card .trick h3 { margin: 14px 4px 6px; font-size: 18px; }
+.card .trick p { margin: 0 4px; font-size: 15.5px; }
+.card .sign { color: var(--orange); font-weight: 700; margin-bottom: 0; }
+@media (max-width: 480px) { table { font-size: 13.5px; } th, td { padding: 8px 5px; } }

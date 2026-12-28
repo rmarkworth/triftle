@@ -1,0 +1,266 @@
+:root {
+  --bg: #050403;
+  --white: #ffffff;
+  --offwhite: #f2ece4;
+  --muted: #b8afa3;
+  --orange: #ff9d24;
+  --orange-bright: #ffb954;
+  --line-orange: rgba(255, 157, 36, 0.40);
+  --line-soft: rgba(255, 255, 255, 0.14);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--offwhite);
+  font: 16.5px/1.68 "Segoe UI", system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+  position: relative;
+}
+h1, h2, h3, .disp, .pill-nav, .nav-sub, .btn-orange, .btn-outline, .kicker, .meta-pill {
+  font-family: Bahnschrift, "Arial Narrow", "DIN Alternate", "Segoe UI", sans-serif;
+}
+a { color: var(--orange); }
+a:hover { color: var(--orange-bright); }
+img { max-width: 100%; }
+
+/* Unified Rounded Pill Header with Round Lightbulb (Orange / White / Black) */
+.top-space {
+  padding: 18px 22px 10px;
+  position: sticky;
+  top: 0;
+  z-index: 60;
+}
+.pill-nav {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 9px 16px 9px 12px;
+  border-radius: 999px;
+  background: rgba(9, 7, 5, 0.90);
+  border: 1.5px solid var(--line-orange);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 16px 42px rgba(0, 0, 0, 0.82), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--white);
+}
+.brand-bulb {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid var(--orange);
+  box-shadow: 0 0 18px rgba(255, 157, 36, 0.42);
+  background: #000;
+}
+.brand-title {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--white);
+}
+.brand-title em { font-style: normal; color: var(--orange); text-transform: uppercase; }
+
+.nav-center { display: flex; align-items: center; gap: 6px; }
+.nav-center a {
+  text-decoration: none;
+  color: var(--offwhite);
+  font-weight: 700;
+  font-size: 13.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 9px 18px;
+  border-radius: 999px;
+  transition: background 0.16s, color 0.16s;
+}
+.nav-center a:hover { background: rgba(255, 255, 255, 0.08); color: var(--white); }
+.nav-center a.active {
+  background: var(--orange);
+  color: #120902;
+  box-shadow: 0 0 22px rgba(255, 157, 36, 0.45);
+}
+.nav-right { display: flex; align-items: center; gap: 10px; }
+.chip-orange {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--line-orange);
+  color: var(--white);
+  text-decoration: none;
+  background: rgba(255, 157, 36, 0.10);
+  transition: background 0.16s, border-color 0.16s;
+}
+.chip-orange span { color: var(--orange); }
+.chip-orange:hover { background: rgba(255, 157, 36, 0.22); border-color: var(--orange); color: var(--white); }
+
+/* Outrage Sub-Navigation Strip */
+.nav-sub {
+  max-width: 1040px;
+  margin: 10px auto 0;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.nav-sub a {
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--white);
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: rgba(8, 12, 18, 0.86);
+  border: 1px solid rgba(255, 157, 36, 0.35);
+  backdrop-filter: blur(8px);
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.nav-sub a.on, .nav-sub a:hover {
+  background: var(--orange);
+  color: #120902;
+  border-color: var(--orange);
+}
+
+.lc { text-transform: none !important; }
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--orange);
+  margin-bottom: 10px;
+}
+.btn-orange {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 28px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #ffb444, #f08813);
+  color: #140a02 !important;
+  font-weight: 800;
+  font-size: 14.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  box-shadow: 0 10px 28px rgba(255, 157, 36, 0.32);
+  transition: transform 0.16s, filter 0.16s;
+}
+.btn-orange:hover { transform: translateY(-2px); filter: brightness(1.07); }
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 24px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  color: var(--white) !important;
+  background: rgba(255, 255, 255, 0.04);
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: border-color 0.16s, color 0.16s, background 0.16s;
+}
+.btn-outline:hover {
+  border-color: var(--orange);
+  color: var(--orange-bright) !important;
+  background: rgba(255, 157, 36, 0.08);
+}
+.meta-row { display: flex; flex-wrap: wrap; gap: 9px; margin: 0 0 22px; }
+.meta-pill {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 157, 36, 0.10);
+  border: 1px solid rgba(255, 157, 36, 0.42);
+  color: var(--white);
+}
+
+/* Footer */
+footer {
+  position: relative;
+  z-index: 10;
+  border-top: 1px solid var(--line-orange);
+  background: rgba(5, 4, 3, 0.92);
+  padding: 34px 24px 44px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 14px;
+}
+footer .f-links a {
+  color: var(--white);
+  text-decoration: none;
+  margin: 0 12px;
+  font-family: Bahnschrift, "Segoe UI", sans-serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 13px;
+}
+footer .f-links a:hover { color: var(--orange); }
+
+/* Lightbox Modal */
+.lb-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(4, 6, 10, 0.92);
+  backdrop-filter: blur(8px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+.lb-backdrop[hidden] { display: none; }
+.lb-backdrop img {
+  max-width: min(1200px, 95vw);
+  max-height: 82vh;
+  border: 2px solid var(--orange);
+  border-radius: 8px;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.95);
+}
+.lb-cap {
+  margin-top: 12px;
+  color: var(--offwhite);
+  font-size: 15px;
+  text-align: center;
+}
+.lb-close {
+  position: absolute;
+  top: 18px;
+  right: 22px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1.5px solid var(--orange);
+  background: rgba(10, 8, 6, 0.9);
+  color: var(--white);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+@media (max-width: 940px) {
+  .pill-nav { border-radius: 20px; flex-wrap: wrap; }
+}

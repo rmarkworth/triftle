@@ -1,0 +1,194 @@
+body.studio-page {
+  background-image:
+    radial-gradient(880px 540px at 78% 9%, rgba(255, 148, 28, 0.13), transparent 64%),
+    radial-gradient(760px 520px at 16% 38%, rgba(214, 108, 22, 0.09), transparent 65%),
+    radial-gradient(860px 560px at 82% 72%, rgba(255, 157, 36, 0.10), transparent 66%);
+}
+
+/* Crisp Background Wheels (scroll with page AND rotate smoothly on scroll) */
+.steam-world-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.mech {
+  position: absolute;
+  transform-origin: 50% 50%;
+  transform: translate3d(0, var(--py, 0px), 0) rotate(var(--rot, 0deg));
+  will-change: transform;
+  filter: drop-shadow(0 22px 38px rgba(0, 0, 0, 0.92));
+}
+.bg-w1 { width: 310px; left: -115px; top: 13%; opacity: 0.72; }
+.bg-w2 { width: 170px; left: 132px; top: 24%; opacity: 0.68; }
+.bg-w3 { width: 330px; right: -125px; top: 48%; opacity: 0.72; }
+.bg-w4 { width: 250px; left: -85px; top: 74%; opacity: 0.70; }
+@media (max-width: 1280px) { .steam-world-bg { opacity: 0.36; } }
+
+main {
+  position: relative;
+  z-index: 10;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 46px 28px 110px;
+}
+
+/* Ornate Blender-Rendered Steampunk Window Box */
+.steam-box {
+  position: relative;
+  z-index: 4;
+  background-color: #090705;
+  background-image:
+    radial-gradient(circle at 20% 0%, rgba(255, 165, 56, 0.10), transparent 58%),
+    linear-gradient(180deg, rgba(14, 10, 7, 0.88), rgba(8, 6, 4, 0.94)),
+    url(../assets/steampunk/plate_bg.webp);
+  background-size: 100% 100%, 100% 100%, 420px 420px;
+  border-style: solid;
+  border-width: 56px;
+  border-image-source: url(../assets/steampunk/frame_border.webp);
+  border-image-slice: 215;
+  border-image-width: 56px;
+  border-image-repeat: round;
+  border-radius: 36px;
+  box-shadow:
+    0 32px 84px rgba(0, 0, 0, 0.94),
+    0 0 70px rgba(255, 152, 32, 0.14),
+    inset 0 0 26px rgba(255, 157, 36, 0.14);
+}
+
+.cluster-stage { position: relative; margin: 140px 0; }
+.cluster-stage::before {
+  content: "";
+  position: absolute;
+  inset: -50px -70px;
+  background: radial-gradient(ellipse at 50% 50%, rgba(255, 146, 28, 0.12), transparent 68%);
+  z-index: 0;
+  pointer-events: none;
+}
+.c-part {
+  position: absolute;
+  pointer-events: none;
+  transform-origin: 50% 50%;
+  transform: translate3d(0, var(--py, 0px), 0) rotate(var(--rot, 0deg));
+  will-change: transform;
+  filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.92));
+}
+.c-behind { z-index: 2; }
+.c-front { z-index: 6; }
+
+@media (max-width: 1120px) {
+  .c-part { opacity: 0.45; transform: scale(0.78) translate3d(0, var(--py, 0px), 0) rotate(var(--rot, 0deg)); }
+}
+@media (max-width: 860px) {
+  .c-part { display: none; }
+  .cluster-stage { margin: 72px 0; }
+  .steam-box { border-width: 28px; border-image-width: 28px; }
+}
+
+/* Split Hero */
+.split-hero {
+  display: grid;
+  grid-template-columns: 0.92fr 1.15fr;
+  gap: 44px;
+  align-items: center;
+  padding: 18px 0 36px;
+}
+.kicker::before {
+  content: "";
+  width: 28px;
+  height: 2px;
+  background: var(--orange);
+  box-shadow: 0 0 10px var(--orange);
+}
+.split-hero h1 {
+  margin: 0;
+  font-size: clamp(46px, 6.2vw, 74px);
+  line-height: 0.95;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--white);
+}
+.split-hero h1 em {
+  font-style: normal;
+  color: var(--orange);
+  display: block;
+  text-shadow: 0 0 34px rgba(255, 157, 36, 0.28);
+}
+.hero-copy { color: var(--offwhite); font-size: 18px; margin: 20px 0 28px; max-width: 44ch; }
+.cta-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+
+.hero-video-cluster { position: relative; }
+.hero-frame { padding: 0; border-width: 44px; border-image-width: 44px; border-radius: 28px; }
+.video-link { position: relative; display: block; aspect-ratio: 16 / 9; background: #000; overflow: hidden; }
+.video-link img, .video-link iframe { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border: 0; }
+.play-pill {
+  position: absolute; left: 16px; bottom: 16px;
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 9px 18px; border-radius: 999px;
+  background: rgba(8, 6, 4, 0.88); border: 1.5px solid var(--orange);
+  color: var(--white); font: 800 12.5px/1 Bahnschrift, "Segoe UI", sans-serif;
+  letter-spacing: 0.13em; text-transform: uppercase; transition: background 0.16s, color 0.16s;
+}
+.play-pill i {
+  display: inline-block; width: 0; height: 0;
+  border-style: solid; border-width: 5px 0 5px 9px;
+  border-color: transparent transparent transparent var(--orange);
+}
+.video-link:hover .play-pill { background: var(--orange); color: #140a02; }
+.video-link:hover .play-pill i { border-left-color: #140a02; }
+
+.scroll-cue {
+  margin-top: 44px; text-align: center;
+  font-family: Bahnschrift, "Segoe UI", sans-serif;
+  font-size: 12.5px; letter-spacing: 0.26em; text-transform: uppercase; color: var(--muted);
+}
+.scroll-cue span { color: var(--orange); }
+
+/* Inner Box Layouts */
+.box-inner { padding: 14px 18px; }
+.outrage-grid { display: grid; grid-template-columns: 1.22fr 1fr; gap: 34px; align-items: center; }
+.shot-frame {
+  position: relative; border: 2px solid rgba(255, 157, 36, 0.45);
+  border-radius: 4px; overflow: hidden; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.85); background: #000;
+}
+.shot-frame img { width: 100%; height: auto; display: block; }
+.shot-tag {
+  position: absolute; left: 14px; top: 14px; padding: 6px 14px; border-radius: 999px;
+  background: rgba(8, 6, 4, 0.9); border: 1px solid var(--orange); color: var(--white);
+  font: 800 11.5px/1 Bahnschrift, "Segoe UI", sans-serif; letter-spacing: 0.15em; text-transform: uppercase;
+}
+.shot-tag b { color: var(--orange); }
+.outrage-logo { width: 265px; max-width: 100%; height: auto; display: block; margin-bottom: 14px; }
+.outrage-body p { color: var(--offwhite); margin: 0 0 18px; }
+
+.section-title {
+  margin: 0 0 12px; font-size: clamp(30px, 4vw, 42px); line-height: 1.05;
+  text-transform: uppercase; letter-spacing: 0.03em; color: var(--white);
+}
+.section-title em { font-style: normal; color: var(--orange); }
+.engine-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 34px; align-items: center; }
+.stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 22px; }
+.stat-box { padding: 16px 14px; background: rgba(0, 0, 0, 0.46); border: 1px solid var(--line-orange); border-radius: 8px; text-align: center; }
+.stat-box b { display: block; font-family: Bahnschrift, "Segoe UI", sans-serif; font-size: 28px; color: var(--orange); line-height: 1.1; }
+.stat-box span { font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--white); }
+
+.studio-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 20px; }
+.studio-card {
+  padding: 22px; background: rgba(5, 4, 3, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.12); border-top: 3px solid var(--orange); border-radius: 6px;
+}
+.studio-card h3 { margin: 0 0 8px; font-size: 20px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--white); }
+.studio-card p { margin: 0; color: var(--muted); font-size: 15px; }
+
+@media (max-width: 940px) {
+  .split-hero, .outrage-grid, .engine-grid, .studio-grid { grid-template-columns: 1fr; }
+}
+
+/* Studio, 1996 and AI boxes */
+.studio-lead { margin: 0; max-width: 62ch; font-size: 18px; color: var(--offwhite); }
+.box-text { margin: 0 0 16px; color: var(--offwhite); }
+.ai-pair { display: grid; gap: 16px; }
+@media (max-width: 560px) { .stat-row { grid-template-columns: 1fr; } }
+.split-hero > *, .outrage-grid > *, .engine-grid > *, .studio-grid > * { min-width: 0; }
+@media (max-width: 860px) { .cluster-stage::before { inset: -50px 0; } }
