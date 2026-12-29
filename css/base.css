@@ -2,21 +2,53 @@
   --bg: #050403;
   --white: #ffffff;
   --offwhite: #f2ece4;
-  --muted: #b8afa3;
+  --muted: #c7beb2;
   --orange: #ff9d24;
   --orange-bright: #ffb954;
   --line-orange: rgba(255, 157, 36, 0.40);
   --line-soft: rgba(255, 255, 255, 0.14);
 }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; overflow-x: hidden; max-width: 100%; }
 body {
   margin: 0;
   background-color: var(--bg);
   color: var(--offwhite);
   font: 16.5px/1.68 "Segoe UI", system-ui, -apple-system, sans-serif;
   overflow-x: hidden;
+  max-width: 100%;
   position: relative;
+}
+
+/* Skip Link & Clear Keyboard Focus */
+.skip-link {
+  position: fixed;
+  left: 16px;
+  top: 12px;
+  z-index: 2000;
+  padding: 12px 20px;
+  border-radius: 999px;
+  background: var(--orange);
+  color: #120902;
+  font-family: Bahnschrift, "Segoe UI", sans-serif;
+  font-weight: 800;
+  font-size: 14px;
+  text-decoration: none;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.85);
+  transform: translateY(-220%);
+  transition: transform 0.14s ease;
+}
+.skip-link:focus {
+  transform: translateY(0);
+  outline: 3px solid var(--white);
+  outline-offset: 2px;
+}
+a, button, input, [tabindex] {
+  scroll-margin-top: 110px;
+}
+:focus-visible {
+  outline: 2.5px solid var(--orange-bright);
+  outline-offset: 3px;
 }
 h1, h2, h3, .disp, .pill-nav, .nav-sub, .btn-orange, .btn-outline, .kicker, .meta-pill {
   font-family: Bahnschrift, "Arial Narrow", "DIN Alternate", "Segoe UI", sans-serif;
@@ -47,9 +79,10 @@ img { max-width: 100%; }
   gap: 16px;
 }
 .brand {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 12px;
+  min-height: 44px;
   text-decoration: none;
   color: var(--white);
 }
@@ -70,8 +103,12 @@ img { max-width: 100%; }
 }
 .brand-title em { font-style: normal; color: var(--orange); text-transform: uppercase; }
 
-.nav-center { display: flex; align-items: center; gap: 6px; }
+.nav-center { display: flex; align-items: center; flex-wrap: wrap; justify-content: center; gap: 6px; min-width: 0; }
 .nav-center a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
   text-decoration: none;
   color: var(--offwhite);
   font-weight: 700;
@@ -90,6 +127,9 @@ img { max-width: 100%; }
 }
 .nav-right { display: flex; align-items: center; gap: 10px; }
 .chip-orange {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.14em;
@@ -115,15 +155,19 @@ img { max-width: 100%; }
   gap: 8px;
 }
 .nav-sub a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
   font-size: 12.5px;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   text-decoration: none;
   color: var(--white);
-  padding: 7px 16px;
+  padding: 8px 16px;
   border-radius: 999px;
-  background: rgba(8, 12, 18, 0.86);
+  background: rgba(8, 12, 18, 0.90);
   border: 1px solid rgba(255, 157, 36, 0.35);
   backdrop-filter: blur(8px);
   transition: background 0.15s, color 0.15s, border-color 0.15s;
@@ -192,8 +236,8 @@ img { max-width: 100%; }
   text-transform: uppercase;
   padding: 6px 14px;
   border-radius: 999px;
-  background: rgba(255, 157, 36, 0.10);
-  border: 1px solid rgba(255, 157, 36, 0.42);
+  background: rgba(6, 13, 22, 0.84);
+  border: 1px solid rgba(255, 157, 36, 0.55);
   color: var(--white);
 }
 
@@ -208,10 +252,14 @@ footer {
   color: var(--muted);
   font-size: 14px;
 }
+footer .f-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 16px; }
 footer .f-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   color: var(--white);
   text-decoration: none;
-  margin: 0 12px;
+  padding: 0 6px;
   font-family: Bahnschrift, "Segoe UI", sans-serif;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -263,4 +311,18 @@ footer .f-links a:hover { color: var(--orange); }
 
 @media (max-width: 940px) {
   .pill-nav { border-radius: 20px; flex-wrap: wrap; }
+}
+@media (max-width: 860px) {
+  .top-space { position: static; padding: 14px 14px 8px; }
+}
+@media (max-width: 520px) {
+  .pill-nav { padding: 10px 12px; gap: 10px; justify-content: center; }
+  .nav-center { width: 100%; gap: 4px; }
+  .nav-center a { padding: 8px 12px; font-size: 12.5px; letter-spacing: 0.08em; }
+  .nav-right { width: 100%; justify-content: center; }
+  .chip-orange { font-size: 11px; letter-spacing: 0.1em; padding: 8px 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; }
 }

@@ -40,8 +40,8 @@ main {
   z-index: 4;
   background-color: #090705;
   background-image:
-    radial-gradient(circle at 20% 0%, rgba(255, 165, 56, 0.10), transparent 58%),
-    linear-gradient(180deg, rgba(14, 10, 7, 0.88), rgba(8, 6, 4, 0.94)),
+    radial-gradient(circle at 20% 0%, rgba(255, 165, 56, 0.08), transparent 58%),
+    linear-gradient(180deg, rgba(11, 8, 6, 0.93), rgba(7, 5, 4, 0.97)),
     url(../assets/steampunk/plate_bg.webp);
   background-size: 100% 100%, 100% 100%, 420px 420px;
   border-style: solid;
@@ -58,6 +58,7 @@ main {
 }
 
 .cluster-stage { position: relative; margin: 140px 0; }
+.cluster-stage:last-child { margin-bottom: 0; }
 .cluster-stage::before {
   content: "";
   position: absolute;
@@ -77,13 +78,18 @@ main {
 .c-behind { z-index: 2; }
 .c-front { z-index: 6; }
 
-@media (max-width: 1120px) {
-  .c-part { opacity: 0.45; transform: scale(0.78) translate3d(0, var(--py, 0px), 0) rotate(var(--rot, 0deg)); }
+@media (max-width: 1140px) {
+  .c-part { display: none; }
+  .cluster-stage { margin: 84px 0; }
 }
 @media (max-width: 860px) {
-  .c-part { display: none; }
-  .cluster-stage { margin: 72px 0; }
-  .steam-box { border-width: 28px; border-image-width: 28px; }
+  .cluster-stage { margin: 64px 0; }
+  .steam-box { border-width: 26px; border-image-width: 26px; }
+}
+@media (max-width: 480px) {
+  main { padding: 28px 16px 76px; }
+  .steam-box { border-width: 18px; border-image-width: 18px; border-radius: 22px; }
+  .box-inner { padding: 12px 10px; }
 }
 
 /* Split Hero */
@@ -175,7 +181,7 @@ main {
 
 .studio-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 20px; }
 .studio-card {
-  padding: 22px; background: rgba(5, 4, 3, 0.62);
+  padding: 22px; background: rgba(5, 4, 3, 0.82);
   border: 1px solid rgba(255, 255, 255, 0.12); border-top: 3px solid var(--orange); border-radius: 6px;
 }
 .studio-card h3 { margin: 0 0 8px; font-size: 20px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--white); }
