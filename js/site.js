@@ -55,7 +55,7 @@
       });
       pistons.forEach(function (el) {
         var amp = parseFloat(el.getAttribute('data-piston-stroke') || '38');
-        var phase = 0.5 * (1 + Math.cos(y * 0.007));
+        var phase = 0.5 * (1 + Math.cos(y * 0.022));
         var offset = (phase - 0.5) * amp;
         el.style.setProperty('--py', offset.toFixed(2) + 'px');
       });
