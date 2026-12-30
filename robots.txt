@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://rmarkworth.github.io/triftle/sitemap.xml
+Sitemap: https://triftle.com/sitemap.xml
