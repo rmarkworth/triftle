@@ -132,14 +132,14 @@
       var sizes = ['s', 's', 'm', 'm', 'l'];
       var termVy = { s: -52, m: -66, l: -80 };
       var active = [];
-      var MAX_BUBBLES = 110;
+      var MAX_BUBBLES = 55;
       var lastY = window.scrollY || 0;
       var lastT = performance.now();
       var scrollCredit = 0;
       var animId = null;
 
       function spawnCardBurst(card, rect, speed) {
-        var count = 5 + Math.floor(Math.random() * 5); // 5 to 9 bubbles
+        var count = 2 + Math.floor(Math.random() * 4); // 2 to 5 bubbles (halved)
         var halfW = rect.width * 0.44;
         for (var k = 0; k < count; k++) {
           if (active.length >= MAX_BUBBLES) {
@@ -159,11 +159,12 @@
             : rect.right - 12 - u * halfW;
           var y = rect.bottom + 2 + Math.random() * 6;
 
-          var outSpeed = 48 + Math.min(speed * 0.04, 55) + Math.random() * 32;
+          var outSpeed = 58 + Math.min(speed * 0.04, 55) + Math.random() * 34;
           active.push({
             el: el,
             card: card,
             phaseState: 'under',
+            w: sz === 'l' ? 30 : (sz === 'm' ? 20 : 12),
             x: x,
             y: y,
             sideDir: sideDir,
@@ -197,8 +198,8 @@
             var minUnderY = r.bottom + 2;
             if (b.y < minUnderY) b.y = minUnderY;
 
-            // Transition to rising once outside the left/right edge of the card
-            if (b.x < r.left - 8 || b.x > r.right + 8) {
+            // Transition to rising only once completely outside the left/right orange border
+            if (b.x + b.w < r.left - 6 || b.x > r.right + 6) {
               b.phaseState = 'rising';
               b.riseAge = 0;
               b.vx0 = b.vx;
@@ -250,7 +251,7 @@
 
         // Faster downward scrolling triggers bursts more often
         scrollCredit += dy * (1 + Math.min(speed / 900, 2.5));
-        if (scrollCredit < 130) return;
+        if (scrollCredit < 220) return;
         scrollCredit = 0;
 
         var vh = window.innerHeight;

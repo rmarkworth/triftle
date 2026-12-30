@@ -102,7 +102,7 @@ body.outrage-page {
 .bub.s { width: 12px; height: 12px; background-image: url(../assets/outrage/maris/bub_a1.png); }
 .bub.m { width: 20px; height: 20px; background-image: url(../assets/outrage/maris/bub_b1.png); }
 .bub.l { width: 30px; height: 30px; background-image: url(../assets/outrage/maris/bub_c1.png); }
-.scroll-bubbles { position: fixed; inset: 0; pointer-events: none; z-index: 5; overflow: hidden; }
+.scroll-bubbles { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
 .bub-scroll {
   position: absolute; left: 0; top: 0; image-rendering: pixelated;
   background-repeat: no-repeat; background-size: contain; will-change: transform, opacity;
@@ -132,7 +132,7 @@ body.outrage-page {
 @media (prefers-reduced-motion: reduce) { .sea-foam-crest, .bub { animation: none; } }
 
 /* Main Content */
-.wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px 180px; }
+.wrap { position: relative; z-index: 2; max-width: 1040px; margin: 0 auto; padding: 0 24px 180px; }
 .game-hero {
   position: relative;
   min-height: 410px;
