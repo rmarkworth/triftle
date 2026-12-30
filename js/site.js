@@ -39,6 +39,7 @@
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var scrollGears = document.querySelectorAll('[data-spin-scroll]');
   var pistons = document.querySelectorAll('[data-piston-stroke]');
+  var deepTrack = document.querySelector('.deep-track');
 
   if (!reduce && (scrollGears.length || pistons.length)) {
     var targetY = window.scrollY || 0;
@@ -46,6 +47,7 @@
     var rafId = null;
 
     function applyTransforms(y) {
+      if (deepTrack) deepTrack.style.setProperty('--deep-y', (-y * 0.2).toFixed(1) + 'px');
       scrollGears.forEach(function (el) {
         var r = parseFloat(el.getAttribute('data-spin-scroll') || '0.18');
         var base = parseFloat(el.getAttribute('data-rot0') || '0');

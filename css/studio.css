@@ -45,12 +45,17 @@ main {
     url(../assets/steampunk/plate_bg.webp);
   background-size: 100% 100%, 100% 100%, 420px 420px;
   border-style: solid;
-  border-width: 56px;
+  --bw: 56px;
+  /* Solid border only up to the inner ring; the frame image's transparent inner part overlays the fill, so no gap and no dark outer edge */
+  border-width: calc(var(--bw) * 0.65);
+  padding: calc(var(--bw) * 0.35);
+  background-clip: padding-box;
+  background-origin: padding-box;
   border-image-source: url(../assets/steampunk/frame_border.webp);
   border-image-slice: 215;
-  border-image-width: 56px;
+  border-image-width: var(--bw);
   border-image-repeat: round;
-  border-radius: 36px;
+  border-radius: 0;
   box-shadow:
     0 32px 84px rgba(0, 0, 0, 0.94),
     0 0 70px rgba(255, 152, 32, 0.14),
@@ -77,13 +82,15 @@ main {
 }
 .c-behind { z-index: 2; }
 /* Huge, dark machinery far in the back: adds structure, the bright wheels and boxes stay in front */
-.mech.deep { filter: brightness(0.30) saturate(0.8); opacity: 1; z-index: -1; }
-.bg-d1 { width: min(980px, 90vw); left: -300px; top: 2%; }
-.bg-d2 { width: min(1100px, 100vw); right: -420px; top: 20%; }
-.bg-d3 { width: min(900px, 85vw); left: -260px; top: 42%; }
-.bg-d4 { width: min(1000px, 95vw); right: -360px; top: 62%; }
-.bg-d5 { width: min(1100px, 100vw); left: -380px; top: 82%; }
-@media (max-width: 1280px) { .steam-world-bg .deep { opacity: 0.8; } }
+.deep-layer { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+/* Separate far layer: moves only 20% as much as the page scrolls (parallax, driven by js/site.js) */
+.deep-track { position: absolute; left: 0; right: 0; top: 0; height: 300vh; transform: translate3d(0, var(--deep-y, 0px), 0); will-change: transform; }
+.mech.deep { filter: brightness(0.20) saturate(0.8); }
+.bg-d1 { width: min(980px, 90vw); left: -300px; top: -4vh; }
+.bg-d2 { width: min(1100px, 100vw); right: -420px; top: 46vh; }
+.bg-d3 { width: min(900px, 85vw); left: -260px; top: 96vh; }
+.bg-d4 { width: min(1000px, 95vw); right: -360px; top: 140vh; }
+.bg-d5 { width: min(1100px, 100vw); left: -380px; top: 185vh; }
 .c-front { z-index: 6; }
 
 @media (max-width: 1140px) {
@@ -92,11 +99,11 @@ main {
 }
 @media (max-width: 860px) {
   .cluster-stage { margin: 64px 0; }
-  .steam-box { border-width: 26px; border-image-width: 26px; }
+  .steam-box { --bw: 26px; }
 }
 @media (max-width: 480px) {
   main { padding: 28px 16px 76px; }
-  .steam-box { border-width: 18px; border-image-width: 18px; border-radius: 22px; }
+  .steam-box { --bw: 18px; }
   .box-inner { padding: 12px 10px; }
 }
 
@@ -133,7 +140,7 @@ main {
 .cta-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
 
 .hero-video-cluster { position: relative; }
-.hero-frame { padding: 0; border-width: 44px; border-image-width: 44px; border-radius: 28px; }
+.hero-frame { --bw: 44px; }
 .video-link { position: relative; display: block; aspect-ratio: 16 / 9; background: #000; overflow: hidden; }
 .video-link img, .video-link iframe { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border: 0; }
 .play-pill {
