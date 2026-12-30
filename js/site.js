@@ -235,11 +235,12 @@
             b.vy += -85 * dt;
             if (b.vy < b.maxUp) b.vy = b.maxUp;
 
-            // Curve smoothly toward targetX (between tile edge and screen edge), then rise straight
+            // Drift smoothly toward targetX at a gentle capped speed (no sudden snap on wide windows)
             var dx = b.targetX - b.x;
-            b.x += dx * Math.min(1, 2.4 * dt);
+            var desiredVx = Math.max(-48, Math.min(48, dx * 0.55));
+            b.vx += (desiredVx - b.vx) * Math.min(1, 1.8 * dt);
             var sway = Math.sin(b.riseAge * b.sinFreq + b.sinPhase) * b.sinAmp * dt;
-            b.x += sway;
+            b.x += b.vx * dt + sway;
             b.y += b.vy * dt;
           }
 
