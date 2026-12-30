@@ -119,4 +119,125 @@
       });
     });
   }
+
+  // 5. Scroll-driven bubbles from bottom edges of picture frames (Outrage pages)
+  if (!reduce && document.body.classList.contains('outrage-page')) {
+    var frames = document.querySelectorAll('.shot, .step-card, .evo-tile, .slider, .card');
+    if (frames.length) {
+      var layer = document.createElement('div');
+      layer.className = 'scroll-bubbles';
+      layer.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(layer);
+
+      var sizes = ['s', 's', 'm', 'm', 'l'];
+      var termVy = { s: -48, m: -62, l: -76 };
+      var active = [];
+      var MAX_BUBBLES = 90;
+      var lastY = window.scrollY || 0;
+      var lastT = performance.now();
+      var spawnCredit = 0;
+      var animId = null;
+
+      function spawnBubble(rect, speed) {
+        if (active.length >= MAX_BUBBLES) {
+          var oldest = active.shift();
+          oldest.el.remove();
+        }
+        var sz = sizes[Math.floor(Math.random() * sizes.length)];
+        var el = document.createElement('span');
+        el.className = 'bub-scroll ' + sz;
+        layer.appendChild(el);
+
+        var pad = Math.min(16, rect.width * 0.15);
+        var x = rect.left + pad + Math.random() * Math.max(10, rect.width - pad * 2);
+        var y = rect.bottom - 2;
+        var mid = (rect.left + rect.right) * 0.5;
+        var sideDir = x < mid ? -1 : 1;
+        // Push outward toward the frame's side and initially downward with the scroll
+        var vx = sideDir * (22 + Math.random() * 32);
+        var vy = 42 + Math.min(speed * 0.06, 85) + Math.random() * 20;
+
+        active.push({
+          el: el, x: x, y: y, vx: vx, vy: vy,
+          maxUp: termVy[sz],
+          age: 0,
+          phase: Math.random() * Math.PI * 2,
+          freq: 2.2 + Math.random() * 1.4,
+          amp: 14 + Math.random() * 12
+        });
+      }
+
+      function tick(now) {
+        var dt = Math.min(0.05, Math.max(0.001, (now - lastT) / 1000));
+        lastT = now;
+
+        for (var i = active.length - 1; i >= 0; i--) {
+          var b = active[i];
+          b.age += dt;
+          // Buoyancy reverses initial downward push into a slow upward rise
+          b.vy += -105 * dt;
+          if (b.vy < b.maxUp) b.vy = b.maxUp;
+          b.vx *= Math.pow(0.22, dt);
+
+          var sway = Math.sin(b.age * b.freq + b.phase) * b.amp;
+          b.x += (b.vx + sway) * dt;
+          b.y += b.vy * dt;
+
+          var alpha = 0.85;
+          if (b.age < 0.15) alpha = (b.age / 0.15) * 0.85;
+          else if (b.y < 80) alpha = Math.max(0, (b.y / 80) * 0.85);
+
+          b.el.style.transform = 'translate3d(' + b.x.toFixed(1) + 'px,' + b.y.toFixed(1) + 'px,0)';
+          b.el.style.opacity = alpha.toFixed(2);
+
+          if (b.y < -36 || b.age > 16) {
+            b.el.remove();
+            active.splice(i, 1);
+          }
+        }
+
+        if (active.length) {
+          animId = requestAnimationFrame(tick);
+        } else {
+          animId = null;
+        }
+      }
+
+      window.addEventListener('scroll', function () {
+        var y = window.scrollY || 0;
+        var dy = y - lastY;
+        lastY = y;
+        if (dy <= 0) return;
+
+        var now = performance.now();
+        var dt = Math.max(0.016, (now - lastT) / 1000);
+        var speed = dy / dt;
+
+        // Faster downward scrolling yields more bubbles
+        spawnCredit += (dy / 42) * (1 + Math.min(speed / 900, 2.8));
+        var toSpawn = Math.min(10, Math.floor(spawnCredit));
+        if (toSpawn <= 0) return;
+        spawnCredit -= toSpawn;
+
+        var vh = window.innerHeight;
+        var visible = [];
+        for (var i = 0; i < frames.length; i++) {
+          var r = frames[i].getBoundingClientRect();
+          if (r.bottom > 40 && r.bottom < vh + 24 && r.width > 30) {
+            visible.push(r);
+          }
+        }
+        if (!visible.length) return;
+
+        for (var j = 0; j < toSpawn; j++) {
+          var rect = visible[Math.floor(Math.random() * visible.length)];
+          spawnBubble(rect, speed);
+        }
+        if (!animId) {
+          lastT = performance.now();
+          animId = requestAnimationFrame(tick);
+        }
+      }, { passive: true });
+    }
+  }
 })();

@@ -102,6 +102,14 @@ body.outrage-page {
 .bub.s { width: 12px; height: 12px; background-image: url(../assets/outrage/maris/bub_a1.png); }
 .bub.m { width: 20px; height: 20px; background-image: url(../assets/outrage/maris/bub_b1.png); }
 .bub.l { width: 30px; height: 30px; background-image: url(../assets/outrage/maris/bub_c1.png); }
+.scroll-bubbles { position: fixed; inset: 0; pointer-events: none; z-index: 5; overflow: hidden; }
+.bub-scroll {
+  position: absolute; left: 0; top: 0; image-rendering: pixelated;
+  background-repeat: no-repeat; background-size: contain; will-change: transform, opacity;
+}
+.bub-scroll.s { width: 12px; height: 12px; background-image: url(../assets/outrage/maris/bub_a1.png); }
+.bub-scroll.m { width: 20px; height: 20px; background-image: url(../assets/outrage/maris/bub_b1.png); }
+.bub-scroll.l { width: 30px; height: 30px; background-image: url(../assets/outrage/maris/bub_c1.png); }
 @keyframes rise {
   0%     { top: 102%; transform: translateX(0px); opacity: 0; }
   6.25%  { transform: translateX(18px); opacity: 0.88; }
