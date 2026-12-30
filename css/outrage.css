@@ -309,5 +309,7 @@ th { color: var(--orange); font-family: Bahnschrift, "Segoe UI", sans-serif; tex
 }
 .card .trick h3 { margin: 14px 4px 6px; font-size: 18px; }
 .card .trick p { margin: 0 4px; font-size: 15.5px; }
-.card .sign { color: var(--orange); font-weight: 700; margin-bottom: 0; }
+.card .sign-block { display: flex; align-items: center; gap: 14px; margin-top: 14px; }
+.card .sign-img { height: 42px; width: auto; display: block; }
+.card .sign { color: var(--orange); font-weight: 700; margin: 0; }
 @media (max-width: 480px) { table { font-size: 13.5px; } th, td { padding: 8px 5px; } }
