@@ -89,7 +89,8 @@ body.outrage-page {
 .sea .glocke { width: 200px; height: 184px; right: calc(50% - 690px); top: calc(41% + 620px); background-image: url(../assets/outrage/meer/glocke.png); opacity: 0.82; }
 .sea .ritter { width: 156px; height: 304px; left: calc(50% - 700px); top: 61%; background-image: url(../assets/outrage/meer/ritter.png); opacity: 0.72; }
 .sea .wrack { width: 600px; height: 224px; left: max(-260px, calc(50% - 1000px)); top: 84%; background-image: url(../assets/outrage/meer/wrack.png); opacity: 0.75; }
-.sea .daecher { bottom: 0; left: 0; right: 0; height: 400px; background-image: url(../assets/outrage/meer/daecher.png); background-size: 1920px 400px; background-repeat: repeat-x; opacity: 0.55; }
+.sea .daecher { bottom: 155px; left: 0; right: 0; height: 400px; background-image: url(../assets/outrage/meer/daecher.png); background-size: 1920px 400px; background-repeat: repeat-x; opacity: 0.55; }
+@media (max-width: 640px) { .sea .daecher { bottom: 205px; } }
 @media (max-width: 1180px) { .sea i:not(.daecher):not(.halle) { opacity: 0.25; } }
 
 /* Rising Pixel-Art Bubbles — travel full height up to the water surface */
@@ -102,16 +103,28 @@ body.outrage-page {
 .bub.m { width: 20px; height: 20px; background-image: url(../assets/outrage/maris/bub_b1.png); }
 .bub.l { width: 30px; height: 30px; background-image: url(../assets/outrage/maris/bub_c1.png); }
 @keyframes rise {
-  0%   { top: 102%; transform: translateX(0); opacity: 0; }
-  6%   { opacity: 0.88; }
-  50%  { transform: translateX(16px); opacity: 0.78; }
-  94%  { opacity: 0.72; }
-  100% { top: -24px; transform: translateX(-12px); opacity: 0; }
+  0%     { top: 102%; transform: translateX(0px); opacity: 0; }
+  6.25%  { transform: translateX(18px); opacity: 0.88; }
+  12.5%  { transform: translateX(0px); }
+  18.75% { transform: translateX(-18px); }
+  25%    { transform: translateX(0px); }
+  31.25% { transform: translateX(18px); }
+  37.5%  { transform: translateX(0px); }
+  43.75% { transform: translateX(-18px); }
+  50%    { transform: translateX(0px); opacity: 0.78; }
+  56.25% { transform: translateX(18px); }
+  62.5%  { transform: translateX(0px); }
+  68.75% { transform: translateX(-18px); }
+  75%    { transform: translateX(0px); }
+  81.25% { transform: translateX(18px); }
+  87.5%  { transform: translateX(0px); }
+  93.75% { transform: translateX(-18px); opacity: 0.72; }
+  100%   { top: -24px; transform: translateX(0px); opacity: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .sea-foam-crest, .bub { animation: none; } }
 
 /* Main Content */
-.wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px 100px; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px 180px; }
 .game-hero {
   position: relative;
   min-height: 410px;
