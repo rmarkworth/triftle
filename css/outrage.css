@@ -1,4 +1,5 @@
 body.outrage-page {
+  position: relative;
   isolation: isolate;
   background: #050b13;
   color: #eef4f9;
@@ -102,7 +103,7 @@ body.outrage-page {
 .bub.s { width: 12px; height: 12px; background-image: url(../assets/outrage/maris/bub_a1.png); }
 .bub.m { width: 20px; height: 20px; background-image: url(../assets/outrage/maris/bub_b1.png); }
 .bub.l { width: 30px; height: 30px; background-image: url(../assets/outrage/maris/bub_c1.png); }
-.scroll-bubbles { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
+.scroll-bubbles { position: absolute; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
 .bub-scroll {
   position: absolute; left: 0; top: 0; image-rendering: pixelated;
   background-repeat: no-repeat; background-size: contain; will-change: transform, opacity;

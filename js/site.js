@@ -141,12 +141,17 @@
       function spawnCardBurst(card, rect, speed) {
         var count = 2 + Math.floor(Math.random() * 4); // 2 to 5 bubbles (halved)
         var halfW = rect.width * 0.44;
+        var sy = window.scrollY || 0;
+        var sx = window.scrollX || 0;
+        var vw = window.innerWidth;
+
         for (var k = 0; k < count; k++) {
           if (active.length >= MAX_BUBBLES) {
             var oldest = active.shift();
             oldest.el.remove();
           }
           var sz = sizes[Math.floor(Math.random() * sizes.length)];
+          var bw = sz === 'l' ? 30 : (sz === 'm' ? 20 : 12);
           var el = document.createElement('span');
           el.className = 'bub-scroll ' + sz;
           layer.appendChild(el);
@@ -154,29 +159,45 @@
           // Bias spawn position toward outer left/right edges rather than the center
           var sideDir = Math.random() < 0.5 ? -1 : 1;
           var u = Math.pow(Math.random(), 2.2);
-          var x = sideDir < 0
-            ? rect.left + 12 + u * halfW
-            : rect.right - 12 - u * halfW;
-          var y = rect.bottom + 2 + Math.random() * 6;
+          var docLeft = rect.left + sx;
+          var docRight = rect.right + sx;
+          var docBottom = rect.bottom + sy;
 
-          var outSpeed = 58 + Math.min(speed * 0.04, 55) + Math.random() * 34;
+          var x = sideDir < 0
+            ? docLeft + 12 + u * halfW
+            : docRight - 12 - u * halfW;
+          var y = docBottom + 2 + Math.random() * 6;
+
+          // Random target X column between tile edge and viewport edge (never off-screen)
+          var targetX;
+          if (sideDir < 0) {
+            var minL = sx + 10;
+            var maxL = Math.max(minL, docLeft - bw - 8);
+            targetX = minL + Math.random() * (maxL - minL);
+          } else {
+            var minR = docRight + 8;
+            var maxR = Math.max(minR, sx + vw - bw - 10);
+            targetX = minR + Math.random() * (maxR - minR);
+          }
+
+          var outSpeed = 62 + Math.min(speed * 0.04, 55) + Math.random() * 34;
           active.push({
             el: el,
             card: card,
             phaseState: 'under',
-            w: sz === 'l' ? 30 : (sz === 'm' ? 20 : 12),
+            w: bw,
             x: x,
             y: y,
+            targetX: targetX,
             sideDir: sideDir,
             vx: sideDir * outSpeed,
             vy: 18 + Math.min(speed * 0.025, 32) + Math.random() * 14,
-            outSpeed: outSpeed,
             maxUp: termVy[sz],
             age: 0,
             riseAge: 0,
             sinPhase: Math.random() * Math.PI * 2,
-            sinFreq: 2.0 + Math.random() * 1.3,
-            sinAmp: 12 + Math.random() * 10
+            sinFreq: 1.8 + Math.random() * 1.1,
+            sinAmp: 5 + Math.random() * 5
           });
         }
       }
@@ -184,6 +205,8 @@
       function tick(now) {
         var dt = Math.min(0.05, Math.max(0.001, (now - lastT) / 1000));
         lastT = now;
+        var sy = window.scrollY || 0;
+        var sx = window.scrollX || 0;
 
         for (var i = active.length - 1; i >= 0; i--) {
           var b = active[i];
@@ -191,42 +214,43 @@
 
           if (b.phaseState === 'under') {
             var r = b.card.getBoundingClientRect();
-            // Glide outward under the card's bottom edge, dipping slightly at first
+            var docLeft = r.left + sx;
+            var docRight = r.right + sx;
+            var docBottom = r.bottom + sy;
+
+            // Glide outward under the card's bottom edge
             b.x += b.vx * dt;
             b.vy = Math.max(0, b.vy - 36 * dt);
             b.y += b.vy * dt;
-            var minUnderY = r.bottom + 2;
-            if (b.y < minUnderY) b.y = minUnderY;
+            if (b.y < docBottom + 2) b.y = docBottom + 2;
 
-            // Transition to rising only once completely outside the left/right orange border
-            if (b.x + b.w < r.left - 6 || b.x > r.right + 6) {
+            // Transition to rising once completely outside the left/right orange border
+            if (b.x + b.w < docLeft - 6 || b.x > docRight + 6) {
               b.phaseState = 'rising';
               b.riseAge = 0;
-              b.vx0 = b.vx;
             }
           } else {
             b.riseAge += dt;
-            // Buoyancy accelerates upward; horizontal exit velocity curves quadratically
-            b.vy += -92 * dt;
+            // Buoyancy accelerates upward slowly
+            b.vy += -85 * dt;
             if (b.vy < b.maxUp) b.vy = b.maxUp;
 
-            // Quadratic-like curve: horizontal speed tapers smoothly from vx0, plus gentle sine sway
-            var decay = Math.max(0.12, 1 - b.riseAge * 0.22);
-            var curveVx = b.vx0 * decay;
-            var sway = Math.sin(b.riseAge * b.sinFreq + b.sinPhase) * b.sinAmp;
-
-            b.x += (curveVx + sway) * dt;
+            // Curve smoothly toward targetX (between tile edge and screen edge), then rise straight
+            var dx = b.targetX - b.x;
+            b.x += dx * Math.min(1, 2.4 * dt);
+            var sway = Math.sin(b.riseAge * b.sinFreq + b.sinPhase) * b.sinAmp * dt;
+            b.x += sway;
             b.y += b.vy * dt;
           }
 
           var alpha = 0.86;
           if (b.age < 0.14) alpha = (b.age / 0.14) * 0.86;
-          else if (b.y < 80) alpha = Math.max(0, (b.y / 80) * 0.86);
+          else if (b.y < 520) alpha = Math.max(0, ((b.y - 470) / 50) * 0.86);
 
           b.el.style.transform = 'translate3d(' + b.x.toFixed(1) + 'px,' + b.y.toFixed(1) + 'px,0)';
           b.el.style.opacity = alpha.toFixed(2);
 
-          if (b.y < -40 || b.age > 18) {
+          if (b.y < 470 || b.age > 24) {
             b.el.remove();
             active.splice(i, 1);
           }
