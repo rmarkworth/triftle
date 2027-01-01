@@ -15,6 +15,30 @@
     if (!a.hasAttribute('data-keep')) a.textContent = m;
   });
 
+  // 0b. Obliteron buttons: press in even on a very short tap, spring back, then follow the link
+  if (!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+    document.querySelectorAll('.outrage-page .btn-orange, .outrage-page .btn-outline, .outrage-page .nav-sub a, .outrage-page .sub-card').forEach(function (b) {
+      var down = 0;
+      b.addEventListener('pointerdown', function (e) {
+        if (e.button !== 0) return;
+        down = Date.now();
+        b.classList.add('press');
+      });
+      ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (n) {
+        b.addEventListener(n, function () {
+          setTimeout(function () { b.classList.remove('press'); }, Math.max(0, 100 - (Date.now() - down)));
+        });
+      });
+      b.addEventListener('click', function (e) {
+        if (e.defaultPrevented || e.detail === 0 || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+        if (b.target || b.protocol !== location.protocol || b.host !== location.host) return;
+        if (b.pathname === location.pathname && b.hash) return;
+        e.preventDefault();
+        setTimeout(function () { location.href = b.href; }, 260);
+      });
+    });
+  }
+
   // 1. Privacy-friendly click-to-load YouTube embeds
   document.querySelectorAll('a[data-yt]').forEach(function (link) {
     link.addEventListener('click', function (e) {

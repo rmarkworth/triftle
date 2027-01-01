@@ -145,6 +145,23 @@ img { max-width: 100%; }
 .chip-orange span { color: var(--orange); }
 .chip-orange:hover { background: rgba(255, 157, 36, 0.22); border-color: var(--orange); color: var(--white); }
 
+/* Header selection glides between pages (browsers without support just switch) */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  .nav-center a.active { isolation: isolate; position: relative; background: none; box-shadow: none; }
+  .nav-center a.active::before {
+    content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 999px;
+    background: var(--orange); box-shadow: 0 0 22px rgba(255, 157, 36, 0.45);
+    view-transition-name: nav-pill;
+  }
+  .pill-nav { view-transition-name: nav-bar; }
+  .nav-center { view-transition-name: nav-words; }
+  ::view-transition-group(nav-bar) { z-index: 10; }
+  ::view-transition-group(nav-pill) { z-index: 11; animation-duration: 0.5s; animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1); }
+  ::view-transition-group(nav-words) { z-index: 12; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.22s; }
+}
+
 /* Outrage Sub-Navigation Strip */
 .nav-sub {
   max-width: 1040px;
