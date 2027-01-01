@@ -124,7 +124,7 @@ main {
 .hero-video-cluster { position: relative; }
 .hero-frame {
   --bw: 44px;
-  background: #000;
+  background: #000 padding-box; /* keep the clip: no black behind the transparent frame edges */
   box-shadow: none;
 }
 .video-link { position: relative; display: block; aspect-ratio: 16 / 9; background: #000; overflow: hidden; }
