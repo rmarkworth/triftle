@@ -129,6 +129,7 @@ img { max-width: 100%; }
 .chip-orange {
   display: inline-flex;
   align-items: center;
+  gap: 0.5em;
   min-height: 44px;
   font-size: 12px;
   font-weight: 800;

@@ -119,7 +119,10 @@ main {
 }
 .hero-copy { color: var(--offwhite); font-size: 18px; margin: 20px 0 28px; max-width: 46ch; }
 .hero-copy strong { color: var(--white); }
-.cta-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+.cta-row { display: flex; flex-wrap: wrap; gap: 14px 10px; align-items: center; }
+/* Main button on its own line, both channel links side by side below it */
+.cta-row .btn-orange { margin-right: 30%; }
+.cta-row .btn-outline { padding: 13px 16px; font-size: 13px; letter-spacing: 0.06em; }
 
 .hero-video-cluster { position: relative; }
 .hero-frame {
@@ -266,7 +269,7 @@ main {
   justify-content: space-between;
   gap: 22px;
 }
-.stay-copy { max-width: 52ch; }
+.stay-copy { flex: 1 1 380px; max-width: 52ch; }
 .stay-copy h2 {
   margin: 0 0 8px;
   font-size: clamp(30px, 4vw, 42px);
@@ -285,5 +288,9 @@ main {
 @media (max-width: 520px) {
   .founder-head { flex-direction: column; align-items: flex-start; gap: 12px; }
   .stay-strip { padding: 22px 18px; margin-top: 56px; }
+  .cta-row .btn-orange { margin-right: 0; }
+  .cta-row a, .stay-actions { width: 100%; }
+  .stay-actions a { width: 100%; padding-left: 10px; padding-right: 10px; }
+  .cta-row a, .stay-actions a { justify-content: center; }
 }
 .split-hero > *, .outrage-grid > *, .engine-grid > *, .studio-grid > *, .founder-origin-grid > *, .stay-strip > * { min-width: 0; }
